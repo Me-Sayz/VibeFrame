@@ -1,36 +1,50 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# VibeFrame
 
-## Getting Started
+Studio motion graphics di browser. Pilih tema atau tulis idemu, lalu VibeFrame menyusun animasi Canvas yang langsung diputar, dan bisa diekspor menjadi video MP4 atau MOV. Ada juga studio **vector** untuk membuat gambar SVG dan mengubah warnanya per bagian.
 
-First, run the development server:
+Dibangun dengan Next.js, TypeScript, dan Google Gemini.
+
+## Fitur
+
+**Animasi**
+- Pilih tema, template, gaya visual, palet warna, dan jumlah scene. Template punya arahan seni sendiri yang ikut dikirim ke AI.
+- **Buat Animasi (AI)**: animasi dibuat dari deskripsi teks, bisa ikut melihat gambar referensi.
+- **Perbaiki dengan AI**: kode animasi yang error diperbaiki otomatis.
+- **Cari ide**: saran konsep video dari AI.
+- **Loop mulus**: cek dan bantu membuat animasi yang berulang tanpa patahan.
+- **Assets**: tambah gambar sebagai layer atau sebagai referensi saja, termasuk hapus latar.
+- Ekspor video MP4 atau MOV (resolusi, frame rate, dan detik cover bisa diatur), dibuat di browser dengan [Mediabunny](https://mediabunny.dev).
+- Riwayat proyek yang dikelompokkan, tersimpan di browser.
+
+**Vector** (`/vector`)
+- Buat gambar SVG dari deskripsi, dengan pilihan tingkat detail dan jumlah warna utama.
+- Pilih bagian langsung dari pratinjau, ubah warnanya (bisa sekaligus bentuk lain yang warnanya sama), lengkap dengan undo/redo.
+- Latar pratinjau dan latar unduhan: transparan, hijau, atau warna pilihan.
+
+**Microstock**
+- Membuat judul, deskripsi, dan keyword untuk diunggah ke situs microstock.
+
+## Teknologi
+- Next.js 15 (App Router), React 19, TypeScript, Tailwind CSS
+- Google Gemini lewat route API di server (beberapa API key dan model cadangan, dengan pembatas permintaan)
+- Mediabunny untuk menyusun video di browser
+
+## Menjalankan di laptop
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Buat file `.env.local`:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Variabel | Isi |
+|---|---|
+| `GEMINI_API_KEY` atau `GEMINI_API_KEYS` | Satu API key, atau beberapa dipisah koma |
+| `GEMINI_MODELS`, `GEMINI_LITE_MODELS` | Opsional: daftar model yang dipakai |
+| `LICENSE_SECRET` | Rahasia untuk memeriksa kode lisensi fitur AI |
+| `LICENSE_BLOCKLIST` | Opsional: kode lisensi yang dicabut |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Kode lisensi dibuat dengan `scripts/make-license.ts`.
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Buka http://localhost:3000.
